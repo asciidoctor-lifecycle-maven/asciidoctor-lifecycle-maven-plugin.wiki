@@ -32,6 +32,7 @@ The phases named with hyphenated-words (pre-$$*$$, post-$$*$$) are not usually d
 
 === asciidoctor-lifecycle-build reference
 
+[%header]
 |===
 | Phase                          | Description
 | **asciidoctor-pre-theme**      | Perform actions required before theme actions are executed.
@@ -49,12 +50,14 @@ The build lifecycle is very easy to use:
 
 [source,xml]
 ----
+...
 <plugin>
     <groupId>com.coutemeier.maven.plugins</groupId>
     <artifactId>asciidoctor-lifecycle-maven-plugin</artifactId>
     <version>1.0-SNAPSHOT</version>
     <extensions>true</extensions> (1)
 </plugin>
+...
 ----
 
 <<1>> We use the plugin as an extension.
