@@ -13,7 +13,7 @@ solving problems and needs that I have encountered in the last two years.
 * Easily publish the generated resources on a server.
 
 
-== The Build Lifecycle
+== The asciidoctor lifecycle
 
 There is only one built-in build lifecycle, called ```asciidoctor-lifecycle-build```.
 
@@ -44,7 +44,7 @@ The phases named with hyphenated-words (pre-$$*$$, post-$$*$$) are not usually d
 | **asciidoctor-post-publish**   | Perform actions required after publishing files.
 |===
 
-== Setting Up Your Project to Use the Build Lifecycle
+== Setting up your project to use the build lifecycle
 
 The build lifecycle is very easy to use:
 
