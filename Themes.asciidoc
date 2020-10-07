@@ -1,0 +1,80 @@
+= Asciidoctor Lifecycle Themes
+
+== Warning
+
+In this documentation we will only talk about themes for this plugin, ```asciidoctor-lifecycle-maven-plugin```,
+so this concept is exclusive to this project and cannot be extrapolated or directly or indirectly related to any other concept not even minimally similar in name or characteristics from other projects.
+
+That is, a theme in this project is not the same as a theme in ```asciidoctor-pdf```.
+
+However, in this wiki you will find how to define a theme for ```asciidoctor-pdf``` and include it in a theme for ```asciidoctor-lifecycle-maven-plugin```, with the aim of reusing it in different projects easily.
+
+== Definition
+
+An Asciidoctor Lifecycle theme is a zip artifact that contains files used for:
+
+* Pdf theming.
+* Html theming.
+* Reusable files (adoc, png, jpg...) to use them in different projects.
+
+At this moment a theme in ```asciidoctor-lifecycle-maven-plugin``` is only an artifact with zip packaging,
+containing files that you can reuse in multiple projects.
+
+You can use them:
+
+* In pdf theming.
+* As reusable files (adoc, png, jpg...) to use them in different projects.
+
+== Themes as Maven coordinates
+
+A theme is identified by standard Maven coordinates.
+
+[source]
+<groupId>:<artifactId>[:<extension>[:<classifier>]]:<version>
+
+So a valid theme expression is:
+
+[source]
+groupId:artifactId:zip:3.3.3
+
+== Theme structure
+
+The structure of the theme zip file (artifact) follows a convention used by ```ThemeMojo```.
+These is a global view about it content:
+
+[source]
+----
+Root
+|_ asciidoc (1)
+  |_ legal (2)
+    |_ images
+      |_ legal-1.jpg
+      |_ legal-2.jpg
+    |_ index.adoc
+  |_ writing-conventions (3)
+    |_ index.adoc
+    |_ other-conventions.adoc
+  |_ my_theme_1 (4)
+    |_ ...
+    |_ ...
+  |_ my_theme_2 (5)
+    |_ ...
+----
+
+<<1>> Folder for common resources.
+<<2>> Folder with legal content.
+<<3>> Folder with writing conventions content.
+<<4>> Folder with files for theming in Asciidoctor.
+<<5>> Folder with files for theming in Asciidoctor.
+
+== How Asciidoctor Lifecycle Maven Plugin manages themes
+
+The Asciidoctor Lifecycle Maven Pluging does the following operations for every configured theme:
+
+# Downloads the theme artifact.
+# Unzip its content to a directory, specified by the configuration property ```asciidoctor.lifecycle.outputDirectory``` as parent directory, and the directory child name is the same as its artifactId.
+# Copies all common resources under ```/asciidoc``` directory to ```${asciidoctor.lifecycle.outputDirectory}/asciidoc```.
+# Creates a property with the value of the path of the directory where the theme was unzipped.
+# If any of the previous operations fails, it breaks the build.
+
+The above operations are performed in the ```theme``` phase, so it is possible to use the automatically created properties in later phases.
