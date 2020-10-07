@@ -7,7 +7,7 @@ so this concept is exclusive to this project and cannot be extrapolated or direc
 
 That is, a theme in this project is not the same as a theme in ```asciidoctor-pdf```.
 
-However, in this wiki you will find how to define a theme for ```asciidoctor-pdf``` and include it in a theme for ```asciidoctor-lifecycle-maven-plugin```, with the aim of reusing it in different projects easily.
+However, in this wiki you will find how to include a theme for ```asciidoctor-pdf``` in a theme for ```asciidoctor-lifecycle-maven-plugin```, with the aim of reusing it in different projects easily.
 
 == Definition
 
