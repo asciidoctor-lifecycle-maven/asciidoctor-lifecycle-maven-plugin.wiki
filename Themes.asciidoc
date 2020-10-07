@@ -68,9 +68,9 @@ Root
 <<4>> Folder with files for theming in Asciidoctor.
 <<5>> Folder with files for theming in Asciidoctor.
 
-== How Asciidoctor Lifecycle Maven Plugin manages themes
+== How asciidoctor-lifecycle-maven-plugin manages themes
 
-The Asciidoctor Lifecycle Maven Pluging does the following operations for every configured theme:
+The ```asciidoctor-lifecycle-maven-plugin``` does the following operations for every configured theme:
 
 . Downloads the theme artifact.
 . Unzip its content to a directory, specified by the configuration property ```asciidoctor.lifecycle.outputDirectory``` as parent directory, and the directory child name is the same as its artifactId.
