@@ -1,4 +1,5 @@
 = Asciidoctor Lifecycle Themes
+:toc:
 
 == Warning
 
@@ -71,10 +72,10 @@ Root
 
 The Asciidoctor Lifecycle Maven Pluging does the following operations for every configured theme:
 
-# Downloads the theme artifact.
-# Unzip its content to a directory, specified by the configuration property ```asciidoctor.lifecycle.outputDirectory``` as parent directory, and the directory child name is the same as its artifactId.
-# Copies all common resources under ```/asciidoc``` directory to ```${asciidoctor.lifecycle.outputDirectory}/asciidoc```.
-# Creates a property with the value of the path of the directory where the theme was unzipped.
-# If any of the previous operations fails, it breaks the build.
+. Downloads the theme artifact.
+. Unzip its content to a directory, specified by the configuration property ```asciidoctor.lifecycle.outputDirectory``` as parent directory, and the directory child name is the same as its artifactId.
+. Copies all common resources under ```/asciidoc``` directory to ```${asciidoctor.lifecycle.outputDirectory}/asciidoc```.
+. Creates a property with the value of the path of the directory where the theme was unzipped.
+. If any of the previous operations fails, it breaks the build.
 
 The above operations are performed in the ```theme``` phase, so it is possible to use the automatically created properties in later phases.
