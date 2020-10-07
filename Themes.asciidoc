@@ -40,7 +40,7 @@ groupId:artifactId:zip:3.3.3
 
 == Theme structure
 
-The structure of the theme zip file (artifact) follows a convention used by ```ThemeMojo```.
+The structure of the theme zip artifact follows a convention used by ```ThemeMojo```.
 These is a global view about its content:
 
 [source]
