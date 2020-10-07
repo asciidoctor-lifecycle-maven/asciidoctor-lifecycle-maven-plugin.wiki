@@ -1,0 +1,60 @@
+= Introduction to the build lifecycle
+:toc:
+
+== Introduction
+
+This project offers a custom lifecycle for building documentation based in the Asciidoctor and https://asciidoctor.org/docs/asciidoctor-maven-plugin/[asciidoctor-maven-pluging], 
+solving problems and needs that I have encountered in the last two years.
+
+* Clearly separate the construction of the documentation from the code, by means of a specific life cycle, in a similar way as the maven-site-plugin does.
+* Simplify the configuration necessary to solve the treatment of common resources, such as the management of themes (downloading a shared resource, processing ...)
+* Process the sources when it is necessary to carry out an operation that requires mixing different common resources with the project resources (files, images), or when it is necessary to generate them "on the fly" and incorporate them into the project, separating them from the originals.
+* Remove the empty folders generated during ```asciidoctor-maven-plugin``` conversion.
+* Easily publish the generated resources on a server.
+
+
+== The Build Lifecycle
+
+There is only one built-in build lifecycle, called ```asciidoctor-lifecycle-build```.
+
+=== Phases
+
+* ```asciidoctor-theme```: download the theme, unzip it to a folder and creates a property referencing the unzipped folder.
+* ```asciidoctor-prepare-convert```: copy sources to the build source directory, to isolate the original source files from the generated files.
+* ```asciidoctor-convert```: convert sources to desired formats, invoking ```asciidoctor-maven-plugin```.
+* ```asciidoctor-publish```: publish generated files to a server.
+
+These lifecycle phases (plus the other lifecycle phases not shown here) are executed sequentially to complete the lifecycle.
+
+=== Some phases are not usually called from the command line
+
+The phases named with hyphenated-words (pre-$$*$$, post-$$*$$) are not usually directly called from the command line. These phases sequence the build, producing intermediate results that are not useful outside the build, so in the case of invoking them the environment may be left in a hanging state.
+
+=== asciidoctor-lifecycle-build reference
+
+|===
+| Phase                          | Description
+| **asciidoctor-pre-theme**      | Perform actions required before theme actions are executed.
+| **asciidoctor-theme**          | Download the themes, unzip them, copy global resources and creates a property for every theme.
+| **asciidoctor-prepare-convert**| Copy original sources to the build sources directory.
+| **asciidoctor-convert**        | Invokes the ```asciidoctor-maven-plugin``` to convert sources in the build sources directory to the desired targets.
+| **asciidoctor-pre-publish**    | Perform actions required before publish actions are executed.
+| **asciidoctor-publish**        | Publish generated files to a server.
+| **asciidoctor-post-publish**   | Perform actions required after publishing files.
+|===
+
+== Setting Up Your Project to Use the Build Lifecycle
+
+The build lifecycle is very easy to use:
+
+[source,xml]
+----
+<plugin>
+    <groupId>com.coutemeier.maven.plugins</groupId>
+    <artifactId>asciidoctor-lifecycle-maven-plugin</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <extensions>true</extensions> (1)
+</plugin>
+----
+
+<<1>> We use the plugin as an extension.
