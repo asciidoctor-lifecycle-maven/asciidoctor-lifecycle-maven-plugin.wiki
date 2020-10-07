@@ -19,7 +19,7 @@ There is only one built-in build lifecycle, called ```asciidoctor-lifecycle-buil
 
 === Phases
 
-* ```asciidoctor-theme```: download the theme, unzip it to a folder and creates a property referencing the unzipped folder.
+* ```asciidoctor-theme```: download themes, unzip them to a folder and creates one property for each one referencing the unzipped folder.
 * ```asciidoctor-prepare-convert```: copy sources to the build source directory, to isolate the original source files from the generated files.
 * ```asciidoctor-convert```: convert sources to desired formats, invoking ```asciidoctor-maven-plugin```.
 * ```asciidoctor-publish```: publish generated files to a server.
@@ -36,7 +36,7 @@ The phases named with hyphenated-words (pre-$$*$$, post-$$*$$) are not usually d
 |===
 | Phase                          | Description
 | **asciidoctor-pre-theme**      | Perform actions required before theme actions are executed.
-| **asciidoctor-theme**          | Download the themes, unzip them, copy global resources and creates a property for every theme.
+| **asciidoctor-theme**          | Download themes, unzip them to a folder and creates one property for each one referencing the unzipped folder.
 | **asciidoctor-prepare-convert**| Copy original sources to the build sources directory.
 | **asciidoctor-convert**        | Invokes the ```asciidoctor-maven-plugin``` to convert sources in the build sources directory to the desired targets.
 | **asciidoctor-pre-publish**    | Perform actions required before publish actions are executed.
