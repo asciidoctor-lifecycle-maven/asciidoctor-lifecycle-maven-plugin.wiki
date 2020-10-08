@@ -28,8 +28,7 @@ The phases named with hyphenated-words (pre-$$*$$, post-$$*$$) are not usually d
 | Phase                             | Description
 | **asciidoctor-pre-theme**         | Perform actions required before theme actions are executed.
 | **asciidoctor-theme**             | Download themes, unzip them to a folder and creates one property for each one referencing the unzipped folder.
-| **asciidoctor-prepare-resources** | Prepare resources used in convert. May be you need to clone a repo, generate some custom css... +
-By default, ```asciidoctor-copy-sources``` goal (CopySourcesMojo.java) is attached here, so original source files are copied to a new directory.
+| **asciidoctor-prepare-resources** | Prepare resources used in convert. May be you need to clone a repo, generate some custom css...
 | **asciidoctor-pre-convert**       | Perform actions required before converting sources.
 | **asciidoctor-convert**           | Invokes the ```asciidoctor-maven-plugin``` to convert sources in the build sources directory to the desired targets.
 | **asciidoctor-post-convert**      | Perform actions required after sources conversion.
