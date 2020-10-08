@@ -23,7 +23,7 @@ The phases named with hyphenated-words (pre-$$*$$, post-$$*$$) are not usually d
 
 === asciidoctor-lifecycle-build reference
 
-[%header]
+[%header%autowidth]
 |===
 | Phase                             | Description
 | **asciidoctor-pre-theme**         | Perform actions required before theme actions are executed.
