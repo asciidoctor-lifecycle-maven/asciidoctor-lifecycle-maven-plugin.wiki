@@ -7,7 +7,18 @@ You will need Java 8 and at least Maven 3.3.9 to build the plugin.
 
 This is a common Maven project, so you can build it and install it with Maven standard goals.
 
-== Profiles available
+== Simplest command line
+
+The simplest command line to install the plugin in your local repository:
+
+[source,shell]
+mvn clean install
+
+You can activate certain profiles that contain specific settings for running tests in parallel, or to collect coverage metrics.
+
+Below is a list of available profiles.
+
+== Available profiles
 
 [%header%autowidth]
 |===
@@ -16,7 +27,9 @@ This is a common Maven project, so you can build it and install it with Maven st
 | **quality**  | Enables the build configuration for quality (jacoco and coveralls).
 |===
 
-== Running unit tests
+== Command line building examples
+
+=== Running unit tests
 
 [source,shell]
 ----
@@ -27,7 +40,7 @@ mvn test
 mvn test -Pparallel
 ----
 
-== Running integration tests
+=== Running integration tests
 
 [source,shell]
 ----
@@ -38,7 +51,9 @@ mvn verify
 mvn verify -Pparallel
 ----
 
-== Running tests with Jacoco
+=== Running tests with Jacoco
+
+Of course, you can add to following examples the typical jacoco:report jacoco:report-integration to get coverage in other formats (for example, in HTML).
 
 [source,shell]
 ----
@@ -53,8 +68,7 @@ After running tests you will get three files:
 * **target/jacoco-it.exec**: integration test coverage.
 * **target/jacoco-mixed.exec**: unit test and integration test coverage combined.
 
-
-== Install at local repository
+=== Install at local repository
 
 [source,shell]
 mvn clean install
