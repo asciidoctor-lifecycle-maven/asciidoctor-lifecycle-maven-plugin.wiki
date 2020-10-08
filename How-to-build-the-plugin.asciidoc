@@ -1,4 +1,5 @@
 = Building the plugin
+:toc:
 
 == Requirements
 
