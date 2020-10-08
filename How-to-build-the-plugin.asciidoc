@@ -1,0 +1,65 @@
+= Building the plugin
+
+== Requirements
+
+You will need Java 8 and at least Maven 3.3.9 to build the plugin.
+
+This is a common Maven project, so you can build it and install it with Maven standard goals.
+
+== Profiles available
+
+[%header%autowidth]
+|===
+| id           | Description
+| **parallel** | Enables running unit and integration tests in parallel. Disabled by default.
+| **quality**  | Enables the build configuration for quality (jacoco and coveralls).
+|===
+
+== Running unit tests
+
+[source,shell]
+----
+# Sequential tests
+mvn test
+
+# Parallel tests
+mvn test -Pparallel
+----
+
+== Running integration tests
+
+[source,shell]
+----
+# Sequential tests (very slow, not recommended)
+mvn verify
+
+# Parallel tests
+mvn verify -Pparallel
+----
+
+== Running tests with Jacoco
+
+[source,shell]
+----
+# Unit tests
+mvn tests -Pparallel,quality
+# Integration tests
+mvn verify -Pparallel,quality
+----
+
+After running tests you will get three files:
+* **target/jacoco.exec**: unit test coverage.
+* **target/jacoco-it.exec**: integration test coverage.
+* **target/jacoco-mixed.exec**: unit test and integration test coverage combined.
+
+
+== Install at local repository
+
+[source,shell]
+mvn clean install
+
+== Warnings
+
+I still haven't found a configuration to get coberture in integration tests with Test Integration Framework, so coberture metric is now far from the first values obtained.
+
+I will fix it as soon as posible.
