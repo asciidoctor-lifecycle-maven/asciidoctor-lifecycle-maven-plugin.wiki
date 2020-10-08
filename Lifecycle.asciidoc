@@ -17,15 +17,6 @@ solving problems and needs that I have encountered in the last two years.
 
 There is only one built-in build lifecycle, called ```asciidoctor-lifecycle-build```.
 
-=== Phases
-
-* ```asciidoctor-theme```: download themes, unzip them to a folder and creates one property for each one referencing the unzipped folder.
-* ```asciidoctor-prepare-convert```: copy sources to the build source directory, to isolate the original source files from the generated files.
-* ```asciidoctor-convert```: convert sources to desired formats, invoking ```asciidoctor-maven-plugin```.
-* ```asciidoctor-publish```: publish generated files to a server.
-
-These lifecycle phases (plus the other lifecycle phases not shown here) are executed sequentially to complete the lifecycle.
-
 === Some phases are not usually called from the command line
 
 The phases named with hyphenated-words (pre-$$*$$, post-$$*$$) are not usually directly called from the command line. These phases sequence the build, producing intermediate results that are not useful outside the build, so in the case of invoking them the environment may be left in a hanging state.
@@ -37,8 +28,8 @@ The phases named with hyphenated-words (pre-$$*$$, post-$$*$$) are not usually d
 | Phase                             | Description
 | **asciidoctor-pre-theme**         | Perform actions required before theme actions are executed.
 | **asciidoctor-theme**             | Download themes, unzip them to a folder and creates one property for each one referencing the unzipped folder.
-| **asciidoctor-prepare-resources** | Prepare resources used in convert. May be you need to clone a repo, generate some custom css...
-| **asciidoctor-pre-convert**       | Copy original sources to the build sources directory.
+| **asciidoctor-prepare-resources** | Prepare resources used in convert. May be you need to clone a repo, generate some custom css... By default, asciidoctor-copy-sources goal (CopySourcesMojo.java) is attached here, so original source files area copied to a new directory.
+| **asciidoctor-pre-convert**       | Perform actions required before converting sources.
 | **asciidoctor-convert**           | Invokes the ```asciidoctor-maven-plugin``` to convert sources in the build sources directory to the desired targets.
 | **asciidoctor-post-convert**      | Perform actions required after sources conversion.
 | **asciidoctor-verify**            | Perform actions related to promote quality and docs-as-code practices.
