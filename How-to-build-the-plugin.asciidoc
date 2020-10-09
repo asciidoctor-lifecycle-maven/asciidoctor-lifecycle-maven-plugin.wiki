@@ -5,11 +5,10 @@
 
 You will need Java 8 and at least Maven 3.3.9 to build the plugin.
 
+== Comamnd line
+
 This is a common Maven project, so you can build it and install it with Maven standard goals.
-
-== Simplest command line
-
-The simplest command line to install the plugin in your local repository:
+The command line to install the plugin in your local repository:
 
 [source,shell]
 mvn clean install
